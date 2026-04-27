@@ -1,6 +1,8 @@
-# 🚗 Vehicle Reminder — Expo React Native App
+# 🚗 Vehicle Reminder (License Renewal App) — Expo React Native
 
 A complete offline-first iOS/Android app for tracking Sri Lankan vehicle renewal dates (license, insurance, eco test) with local push notifications.
+
+**Repository:** [ravind-peiris/License-Renewal-App](https://github.com/ravind-peiris/License-Renewal-App)
 
 ---
 
