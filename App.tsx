@@ -2,7 +2,7 @@
 // Entry point — sets up theme provider, notification listeners, and navigation
 
 import React, { useEffect, useRef, useCallback } from 'react';
-import { useColorScheme, AppState, AppStateStatus } from 'react-native';
+import { useColorScheme, AppState, AppStateStatus, Platform } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as Notifications from 'expo-notifications';
@@ -17,6 +17,7 @@ export default function App() {
   const colorScheme = useColorScheme();
   const theme = colorScheme === 'dark' ? darkTheme : lightTheme;
   const appState = useRef(AppState.currentState);
+  const isWeb = Platform.OS === 'web';
 
   /**
    * On app foreground: reschedule notifications in case system cleared them.
@@ -34,27 +35,36 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    // Request permissions and do initial notification reschedule
-    requestNotificationPermissions();
+    // Only set up native listeners on non-web platforms
+    if (isWeb) {
+      return;
+    }
 
-    const subscription = AppState.addEventListener(
-      'change',
-      handleAppStateChange
-    );
+    try {
+      // Request permissions and do initial notification reschedule
+      requestNotificationPermissions();
 
-    // Handle notification taps (when app is opened from a notification)
-    const notifSubscription =
-      Notifications.addNotificationResponseReceivedListener((response) => {
-        const data = response.notification.request.content.data;
-        console.log('[App] Notification tapped:', data);
-        // In a more complete app, you'd navigate to the vehicle detail here
-      });
+      const subscription = AppState.addEventListener(
+        'change',
+        handleAppStateChange
+      );
 
-    return () => {
-      subscription.remove();
-      notifSubscription.remove();
-    };
-  }, [handleAppStateChange]);
+      // Handle notification taps (when app is opened from a notification)
+      const notifSubscription =
+        Notifications.addNotificationResponseReceivedListener((response) => {
+          const data = response.notification.request.content.data;
+          console.log('[App] Notification tapped:', data);
+          // In a more complete app, you'd navigate to the vehicle detail here
+        });
+
+      return () => {
+        subscription.remove();
+        notifSubscription.remove();
+      };
+    } catch (error) {
+      console.error('[App] Error setting up listeners:', error);
+    }
+  }, [handleAppStateChange, isWeb]);
 
   return (
     <SafeAreaProvider>

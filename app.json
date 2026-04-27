@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Vehicle Reminder",
-    "slug": "vehicle-reminder",
+    "slug": "ravindu-peiris",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,12 +11,18 @@
       "resizeMode": "contain",
       "backgroundColor": "#0F1923"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.yourname.vehiclereminder",
       "infoPlist": {
-        "UIBackgroundModes": ["remote-notification"]
+        "UIBackgroundModes": [
+          "remote-notification",
+          "remote-notification"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -31,9 +37,6 @@
         "USE_EXACT_ALARM"
       ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
     "plugins": [
       [
         "expo-notifications",
@@ -43,12 +46,13 @@
           "defaultChannel": "vehicle-reminders",
           "sounds": []
         }
-      ]
+      ],
+      "expo-font"
     ],
     "scheme": "vehiclereminder",
     "extra": {
       "eas": {
-        "projectId": "your-project-id"
+        "projectId": "6d15ed33-eb6b-4c33-b43a-8fa95a474b11"
       }
     }
   }

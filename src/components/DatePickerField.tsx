@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Modal,
-  Platform,
+  ScrollView,
 } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import { Ionicons } from '@expo/vector-icons';
@@ -212,7 +212,7 @@ const ScrollColumn: React.FC<{
     <Text style={[spinnerStyles.colLabel, { color: theme.colors.onSurfaceVariant }]}>
       {label}
     </Text>
-    <View
+    <ScrollView
       style={[
         spinnerStyles.picker,
         {
@@ -220,6 +220,10 @@ const ScrollColumn: React.FC<{
           borderColor: theme.colors.outline,
         },
       ]}
+      contentContainerStyle={spinnerStyles.pickerContent}
+      nestedScrollEnabled
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator
     >
       {items.map((item) => (
         <TouchableOpacity
@@ -248,7 +252,7 @@ const ScrollColumn: React.FC<{
           </Text>
         </TouchableOpacity>
       ))}
-    </View>
+    </ScrollView>
   </View>
 );
 
@@ -272,7 +276,9 @@ const spinnerStyles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     maxHeight: 180,
-    overflow: 'scroll',
+  },
+  pickerContent: {
+    paddingVertical: 4,
   },
   item: {
     paddingVertical: 8,
